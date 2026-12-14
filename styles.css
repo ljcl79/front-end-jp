@@ -1,0 +1,221 @@
+/* Tema tomado de iris.alcanceplanes.ar (estilo shadcn, Inter, modo oscuro por defecto) */
+:root {
+    --radius: .625rem;
+    --background: oklch(100% 0 0);
+    --foreground: oklch(14.5% 0 0);
+    --card: oklch(99.107% .00011 271.152);
+    --muted: oklch(97% 0 0);
+    --muted-foreground: oklch(55.6% 0 0);
+    --primary: oklch(50% .095 252);
+    --primary-foreground: oklch(96% .02 260.5);
+    --border: oklch(92.2% 0 0);
+    --input: oklch(86% .0055 17.26);
+    --ring: oklch(70.8% 0 0);
+    --destructive: oklch(57.7% .245 27.325);
+    --th-bg: oklch(98.5% 0 0);
+    --th-fg: oklch(55.1% .027 264.364);
+    --row-hover: color-mix(in oklab, var(--muted) 70%, var(--card));
+    --font-sans: Inter, sans-serif;
+}
+
+.dark {
+    color-scheme: dark;
+    --background: oklch(14.5% 0 0);
+    --foreground: oklch(98.5% 0 0);
+    --card: oklch(20.5% 0 0);
+    --muted: oklch(26.9% 0 0);
+    --muted-foreground: oklch(80.405% .03486 259.452);
+    --border: oklch(100% 0 0 / .1);
+    --input: oklch(100% 0 0 / .15);
+    --ring: oklch(55.6% 0 0);
+    --destructive: oklch(70.4% .191 22.216);
+    --th-bg: oklch(23.5% 0 0);
+    --th-fg: var(--muted-foreground);
+    --row-hover: color-mix(in oklab, var(--muted) 60%, var(--card));
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    background: var(--background);
+    color: var(--foreground);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: 0 1px 2px oklch(0% 0 0 / .08);
+}
+
+.title {
+    margin: 0 0 1.25rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.task-form {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+}
+
+.form-row {
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+}
+
+.input {
+    flex: 1;
+    height: 2.25rem;
+    padding: 0 .75rem;
+    font: inherit;
+    color: var(--foreground);
+    background: transparent;
+    border: 1px solid var(--input);
+    border-radius: calc(var(--radius) - 2px);
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+}
+
+select.input {
+    color-scheme: inherit;
+    cursor: pointer;
+}
+
+select.input option {
+    background: var(--card);
+    color: var(--foreground);
+}
+
+.check {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    flex-shrink: 0;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.check input {
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.input::placeholder {
+    color: var(--muted-foreground);
+}
+
+.input:focus-visible {
+    border-color: var(--ring);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+.btn {
+    height: 2.25rem;
+    padding: 0 1rem;
+    font: inherit;
+    font-weight: 500;
+    border: 0;
+    border-radius: calc(var(--radius) - 2px);
+    cursor: pointer;
+    transition: opacity .15s, background-color .15s;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: var(--primary-foreground);
+}
+
+.btn-primary:hover {
+    opacity: .9;
+}
+
+.list-heading {
+    margin: 1.5rem 0 0;
+    padding: .5rem .75rem;
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--th-fg);
+    background: var(--th-bg);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) - 2px) calc(var(--radius) - 2px) 0 0;
+}
+
+.task-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--border);
+    border-top: 0;
+    border-radius: 0 0 calc(var(--radius) - 2px) calc(var(--radius) - 2px);
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .75rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.task-item:last-child {
+    border-bottom: 0;
+}
+
+.task-item:hover {
+    background: var(--row-hover);
+}
+
+.btn-eliminar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    color: var(--muted-foreground);
+    background: transparent;
+    border: 0;
+    border-radius: calc(var(--radius) - 2px);
+    cursor: pointer;
+    transition: color .15s, background-color .15s;
+}
+
+.btn-eliminar:hover {
+    color: var(--destructive);
+    background: color-mix(in oklab, var(--destructive) 12%, transparent);
+}
